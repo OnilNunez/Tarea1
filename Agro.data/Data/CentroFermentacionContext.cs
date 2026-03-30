@@ -24,18 +24,26 @@ namespace Agro.data
             modelBuilder.Entity<Entrega>().ToTable("Entregas");
             modelBuilder.Entity<Liquidacion>().ToTable("Liquidaciones");
 
-            // Relaciones
+            
             modelBuilder.Entity<Productor>()
                 .HasMany(p => p.Lotes)
                 .WithOne(l => l.Productor)
                 .HasForeignKey(l => l.ProductorId)
                 .OnDelete(DeleteBehavior.SetNull);
 
+           
             modelBuilder.Entity<LoteCacao>()
                 .HasMany(l => l.Entregas)
                 .WithOne(e => e.LoteCacao)
                 .HasForeignKey(e => e.LoteCacaoId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            
+            modelBuilder.Entity<Entrega>()
+                .HasMany(e => e.Liquidaciones)
+                .WithOne(l => l.Entrega)
+                .HasForeignKey(l => l.EntregaId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }
